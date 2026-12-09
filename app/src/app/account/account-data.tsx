@@ -63,7 +63,7 @@ export function AccountData() {
   }
 
   return (
-    <Card className="rounded-[24px] border-border/80 bg-card p-6 shadow-[0_16px_44px_rgba(36,42,36,.05)]">
+    <Card id="data" className="scroll-mt-24 rounded-[24px] border-border/80 bg-card p-6 shadow-[0_16px_44px_rgba(36,42,36,.05)]">
       <SectionHeading
         title="创作数据"
         description="导出只包含当前账号的创作记录，不包含其他用户数据和参考媒体二进制。"
@@ -71,7 +71,7 @@ export function AccountData() {
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <div className="rounded-2xl bg-secondary/50 p-4">
-          <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
             累计创作
           </p>
           <strong className="mt-1 block font-['Noto_Serif_SC',serif] text-3xl font-medium">
@@ -79,7 +79,7 @@ export function AccountData() {
           </strong>
         </div>
         <div className="rounded-2xl bg-secondary/50 p-4">
-          <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
             已发布
           </p>
           <strong className="mt-1 block font-['Noto_Serif_SC',serif] text-3xl font-medium">

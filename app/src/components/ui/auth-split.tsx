@@ -55,13 +55,13 @@ export function AuthSplit({
               <span className="text-sm font-semibold tracking-tight">
                 灵感工坊
               </span>
-              <span className="ml-1 rounded-full border border-primary-foreground/20 px-2 py-0.5 text-[9px] tracking-[0.08em] text-primary-foreground/55">
+              <span className="ml-1 rounded-full border border-primary-foreground/20 px-2 py-0.5 text-[10px] tracking-[0.08em] text-primary-foreground/55">
                 创作工作台
               </span>
             </div>
 
             <div className="relative mt-auto">
-              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-primary-foreground/45">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-primary-foreground/45">
                 From a thought, to a plan
               </p>
               <h2 className="mt-3 max-w-[12ch] font-['Noto_Serif_SC',serif] text-[32px] leading-[1.16] font-medium tracking-tight text-balance">
@@ -82,7 +82,7 @@ export function AuthSplit({
                     className="size-7 ring-2 ring-primary-foreground/35"
                   >
                     <AvatarImage src={p.src} alt="" className="object-cover" />
-                    <AvatarFallback className="bg-primary-foreground text-primary text-[10px] font-medium">
+                    <AvatarFallback className="bg-primary-foreground text-primary text-[11px] font-medium">
                       {p.initials}
                     </AvatarFallback>
                   </Avatar>
@@ -96,7 +96,7 @@ export function AuthSplit({
 
           <div className="flex flex-col justify-center gap-6 p-8 text-[15px] sm:p-10">
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
                 {eyebrow}
               </span>
               <h1 className="font-['Noto_Serif_SC',serif] text-[30px] leading-[1.18] font-medium tracking-tight">

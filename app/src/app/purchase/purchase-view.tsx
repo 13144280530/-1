@@ -45,7 +45,7 @@ export function PurchaseView({
       <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-10">
           <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
                 购买次数 · 人工开通
               </p>
               <h1 className="mt-4 max-w-[14ch] font-['Noto_Serif_SC',serif] text-[clamp(36px,5vw,58px)] leading-[1.16] font-medium tracking-tight">
@@ -71,7 +71,7 @@ export function PurchaseView({
 
           <div className="mt-10 grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)]">
             <Card className="rounded-[28px] border-border/80 bg-card p-6 shadow-[0_24px_70px_rgba(36,42,36,.08)] sm:p-8">
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                 选择次数
               </p>
               <div className="mt-3 grid grid-cols-3 gap-2.5">
@@ -102,7 +102,7 @@ export function PurchaseView({
                     </span>
                     <em
                       className={cn(
-                        "ml-2 text-[10px] not-italic",
+                        "ml-2 text-[11px] not-italic",
                         qty === item
                           ? "text-primary-foreground/60"
                           : "text-muted-foreground",
@@ -126,7 +126,7 @@ export function PurchaseView({
 
               <ol className="mt-5 space-y-3">
                 <li className="flex gap-3 text-[13px] leading-6">
-                  <span className="pt-0.5 text-[10px] font-semibold text-primary">
+                  <span className="pt-0.5 text-[11px] font-semibold text-primary">
                     01
                   </span>
                   <span>
@@ -136,7 +136,7 @@ export function PurchaseView({
                   </span>
                 </li>
                 <li className="flex gap-3 text-[13px] leading-6">
-                  <span className="pt-0.5 text-[10px] font-semibold text-primary">
+                  <span className="pt-0.5 text-[11px] font-semibold text-primary">
                     02
                   </span>
                   <span>
@@ -144,13 +144,13 @@ export function PurchaseView({
                   </span>
                 </li>
                 <li className="flex gap-3 text-[13px] leading-6">
-                  <span className="pt-0.5 text-[10px] font-semibold text-primary">
+                  <span className="pt-0.5 text-[11px] font-semibold text-primary">
                     03
                   </span>
                   <span>付款后联系管理员，发送付款截图或订单号。</span>
                 </li>
                 <li className="flex gap-3 text-[13px] leading-6">
-                  <span className="pt-0.5 text-[10px] font-semibold text-primary">
+                  <span className="pt-0.5 text-[11px] font-semibold text-primary">
                     04
                   </span>
                   <span>
@@ -186,7 +186,7 @@ export function PurchaseView({
                 </Button>
               </div>
 
-              <p className="mt-5 text-[10px] leading-5 text-muted-foreground">
+              <p className="mt-5 text-[11px] leading-5 text-muted-foreground">
                 响应时间：工作日 24 小时内。若超过 24 小时未收到兑换码，请再次联系管理员并提供付款截图。次数不过期。
               </p>
             </Card>
@@ -201,7 +201,7 @@ export function PurchaseView({
               <p className="mt-1 text-xs text-muted-foreground">
                 {contact ? `付款后联系：${contact}` : "付款后请联系管理员开通。"}
               </p>
-              <p className="mt-4 border-t border-border/70 pt-4 text-[10px] leading-5 text-muted-foreground">
+              <p className="mt-4 border-t border-border/70 pt-4 text-[11px] leading-5 text-muted-foreground">
                 {qrMissing
                   ? "配置好收款码和联系方式后，再引导用户付款。"
                   : "正式经营请使用经营收款码。当前个人码仅建议小范围测试。"}
@@ -230,7 +230,7 @@ export function PurchaseView({
             </div>
           </section>
 
-          <p className="mt-10 text-[10px] leading-5 text-muted-foreground">
+          <p className="mt-10 text-[11px] leading-5 text-muted-foreground">
             价格与规则如有调整，以管理员说明为准。灵感工坊不会通过页面外的链接收款。
           </p>
       </main>

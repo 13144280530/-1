@@ -24,7 +24,7 @@ export function PageHeading({
     >
       <div>
         {eyebrow ? (
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
             {eyebrow}
           </p>
         ) : null}

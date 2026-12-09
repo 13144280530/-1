@@ -84,7 +84,7 @@ export function AccountPreferences() {
   const formKey = `${preferences.defaultPlatform}|${preferences.defaultFormat}|${preferences.tone}|${preferences.audience}|${loaded ? "loaded" : "loading"}`;
 
   return (
-    <Card className="rounded-[24px] border-border/80 bg-card p-6 shadow-[0_16px_44px_rgba(36,42,36,.05)]">
+    <Card id="preferences" className="scroll-mt-24 rounded-[24px] border-border/80 bg-card p-6 shadow-[0_16px_44px_rgba(36,42,36,.05)]">
       <SectionHeading
         title="创作偏好"
         description="这些是创作时的默认值，每次仍可修改。"

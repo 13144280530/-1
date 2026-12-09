@@ -161,7 +161,7 @@ export function AccountCredits() {
         <>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl bg-secondary/50 p-4">
-              <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
                 首次免费体验
               </p>
               <strong className="mt-1 block font-['Noto_Serif_SC',serif] text-3xl font-medium">
@@ -172,7 +172,7 @@ export function AccountCredits() {
               </p>
             </div>
             <div className="rounded-2xl bg-secondary/50 p-4">
-              <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
                 剩余次数
               </p>
               <strong className="mt-1 block font-['Noto_Serif_SC',serif] text-3xl font-medium">

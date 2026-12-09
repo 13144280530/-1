@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { type KeyboardEvent, useEffect, useRef } from "react";
 import { AlertTriangle, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -28,14 +28,44 @@ export function ConfirmDialog({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!open) return;
-    function onKeyDown(event: KeyboardEvent) {
+    const timer = window.setTimeout(() => {
+      const focusable = dialogRef.current?.querySelector<HTMLElement>(
+        'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      focusable?.focus();
+    }, 20);
+    function onKeyDown(event: globalThis.KeyboardEvent) {
       if (event.key === "Escape") onCancel();
     }
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open, onCancel]);
+
+  function trapFocus(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Tab" || !dialogRef.current) return;
+    const focusable = Array.from(
+      dialogRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((element) => element.offsetParent !== null);
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   if (!open) return null;
 
@@ -48,9 +78,12 @@ export function ConfirmDialog({
       }}
     >
       <Card
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
+        aria-describedby={description ? "confirm-dialog-description" : undefined}
+        onKeyDown={trapFocus}
         className="w-full max-w-md rounded-[24px] border-border/80 bg-card p-6 shadow-[0_40px_100px_rgba(0,0,0,.24)]"
       >
         <div className="flex items-start justify-between gap-4">
@@ -78,7 +111,12 @@ export function ConfirmDialog({
           {title}
         </h2>
         {description ? (
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+          <p
+            id="confirm-dialog-description"
+            className="mt-2 text-sm leading-6 text-muted-foreground"
+          >
+            {description}
+          </p>
         ) : null}
         <div className="mt-6 flex flex-wrap justify-end gap-2">
           <Button

@@ -24,7 +24,7 @@ export function AppHeader({ active }: { active: ActiveNav }) {
           <span className="text-sm font-semibold tracking-tight">
             灵感工坊
           </span>
-          <span className="hidden text-[10px] tracking-[0.08em] text-muted-foreground sm:inline">
+          <span className="hidden text-[11px] tracking-[0.08em] text-muted-foreground sm:inline">
             / 创作工作台
           </span>
         </Link>
@@ -34,6 +34,7 @@ export function AppHeader({ active }: { active: ActiveNav }) {
             <Link
               key={item.key}
               href={item.href}
+              aria-current={active === item.key ? "page" : undefined}
               className={cn(
                 "rounded-full px-3.5 py-2 text-[13px] transition-colors",
                 active === item.key
@@ -56,8 +57,9 @@ export function AppHeader({ active }: { active: ActiveNav }) {
           <Link
             key={item.key}
             href={item.href}
+            aria-current={active === item.key ? "page" : undefined}
             className={cn(
-              "shrink-0 py-1 text-xs",
+              "shrink-0 px-1 py-2 text-xs",
               active === item.key
                 ? "font-medium text-foreground"
                 : "text-muted-foreground",

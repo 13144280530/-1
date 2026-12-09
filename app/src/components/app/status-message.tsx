@@ -14,7 +14,8 @@ export function StatusMessage({
 }) {
   return (
     <p
-      role="status"
+      role={tone === "error" ? "alert" : "status"}
+      aria-live={tone === "error" ? "assertive" : "polite"}
       className={cn(
         "flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-xs leading-5",
         tone === "error"

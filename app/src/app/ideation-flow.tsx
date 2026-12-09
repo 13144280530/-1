@@ -135,7 +135,7 @@ function FlowStepper({ phase }: { phase: Phase }) {
             >
               <span
                 className={cn(
-                  "flex size-5 items-center justify-center rounded-full border text-[9px]",
+                  "flex size-5 items-center justify-center rounded-full border text-[10px]",
                   done
                     ? "border-primary bg-primary text-primary-foreground"
                     : active
@@ -475,12 +475,15 @@ export function IdeationFlow() {
 
   return (
     <>
-      <section className="mt-10 rounded-[28px] border border-border/80 bg-card p-5 shadow-[0_24px_70px_rgba(36,42,36,.08)] sm:p-7 lg:p-9">
+      <section
+        id="studio"
+        className="mt-10 scroll-mt-24 rounded-[28px] border border-border/80 bg-card p-5 shadow-[0_24px_70px_rgba(36,42,36,.08)] sm:p-7 lg:p-9"
+      >
         <FlowStepper phase={phase} />
 
         <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
               {info.eyebrow}
             </p>
             <h2 className="mt-3 font-['Noto_Serif_SC',serif] text-[clamp(27px,3vw,36px)] leading-[1.16] font-medium tracking-tight">
@@ -492,7 +495,7 @@ export function IdeationFlow() {
 
             {phase !== "idea" ? (
               <div className="mt-5 rounded-2xl border border-border/70 bg-secondary/40 p-4">
-                <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                   你的想法
                 </p>
                 <p className="mt-1.5 whitespace-pre-wrap text-xs leading-6 text-foreground">
@@ -735,7 +738,7 @@ export function IdeationFlow() {
                               <span className="block text-xs font-medium">
                                 {item.value}
                               </span>
-                              <span className="mt-0.5 block text-[10px] leading-4 text-muted-foreground">
+                              <span className="mt-0.5 block text-[11px] leading-4 text-muted-foreground">
                                 {item.note}
                               </span>
                             </span>
@@ -791,7 +794,7 @@ export function IdeationFlow() {
                               <span className="block text-xs font-medium">
                                 {item.value}
                               </span>
-                              <span className="mt-0.5 block text-[10px] leading-4 text-muted-foreground">
+                              <span className="mt-0.5 block text-[11px] leading-4 text-muted-foreground">
                                 {item.note}
                               </span>
                             </span>
@@ -862,7 +865,7 @@ export function IdeationFlow() {
                   方案已生成并自动保存
                 </div>
                 <p className="mt-3 text-sm leading-7 text-foreground">{summary}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground">
+                <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
                   <span className="rounded-full bg-card px-2.5 py-1">{platform}</span>
                   <span className="rounded-full bg-card px-2.5 py-1">{format}</span>
                   <Link

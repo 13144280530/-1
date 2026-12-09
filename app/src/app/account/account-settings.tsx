@@ -50,6 +50,15 @@ function initialOf(name?: string | null) {
   return Array.from(trimmed)[0] ?? "我";
 }
 
+const accountSections = [
+  { id: "profile", label: "个人资料" },
+  { id: "credits", label: "次数与兑换" },
+  { id: "preferences", label: "创作偏好" },
+  { id: "data", label: "创作数据" },
+  { id: "security", label: "账号安全" },
+  { id: "danger", label: "注销账号" },
+];
+
 export function AccountSettings() {
   const router = useRouter();
   const { data: session, isPending, refetch } = authClient.useSession();
@@ -327,7 +336,7 @@ export function AccountSettings() {
 
   return (
     <AppShell active="account">
-      <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-10">
+      <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-10">
         <PageHeading
           eyebrow="账号设置 · 仅自己可见"
           title="我的账号"
@@ -341,8 +350,27 @@ export function AccountSettings() {
             <div className="h-11 w-2/3 animate-pulse rounded-xl bg-secondary" />
           </Card>
         ) : session ? (
-          <div className="mt-8 space-y-5">
-            <Card className="rounded-[24px] border-border/80 bg-card p-6 shadow-[0_16px_44px_rgba(36,42,36,.05)]">
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-[180px_minmax(0,1fr)]">
+            <nav
+              aria-label="账号设置分区"
+              className="flex gap-1 overflow-x-auto pb-1 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible lg:pb-0"
+            >
+              {accountSections.map((section) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className="shrink-0 rounded-full px-3 py-2 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:px-3.5"
+                >
+                  {section.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="min-w-0 space-y-5">
+              <Card
+                id="profile"
+                className="scroll-mt-24 rounded-[24px] border-border/80 bg-card p-6 shadow-[0_16px_44px_rgba(36,42,36,.05)]"
+              >
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
                 <Avatar className="size-20 border border-border">
                   <AvatarImage src={session.user.image ?? undefined} alt="" />
@@ -381,7 +409,7 @@ export function AccountSettings() {
                       </Button>
                     ) : null}
                   </div>
-                  <p className="mt-2 text-[10px] leading-5 text-muted-foreground">
+                  <p className="mt-2 text-[11px] leading-5 text-muted-foreground">
                     头像支持 JPG、PNG、WebP，最大 2MB。未设置头像时显示昵称首字。
                   </p>
                 </div>
@@ -422,13 +450,13 @@ export function AccountSettings() {
 
               <div className="mt-5 grid gap-3 border-t border-border/70 pt-5 sm:grid-cols-2">
                 <div className="rounded-2xl bg-secondary/50 p-4">
-                  <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  <p className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
                     手机号
                   </p>
                   <p className="mt-1 text-sm font-medium">{phoneNumber || "未记录"}</p>
                 </div>
                 <div className="rounded-2xl bg-secondary/50 p-4">
-                  <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  <p className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
                     恢复邮箱
                   </p>
                   <p className="mt-1 break-all text-sm font-medium">
@@ -497,7 +525,10 @@ export function AccountSettings() {
             <AccountPreferences />
             <AccountData />
 
-            <Card className="rounded-[24px] border-border/80 bg-card p-6 shadow-[0_16px_44px_rgba(36,42,36,.05)]">
+            <Card
+              id="security"
+              className="scroll-mt-24 rounded-[24px] border-border/80 bg-card p-6 shadow-[0_16px_44px_rgba(36,42,36,.05)]"
+            >
               <div className="flex items-start gap-2.5">
                 <span className="flex size-9 items-center justify-center rounded-xl bg-secondary text-primary">
                   <ShieldCheck className="size-4" />
@@ -606,7 +637,10 @@ export function AccountSettings() {
               </div>
             </Card>
 
-            <Card className="rounded-[24px] border-destructive/20 bg-destructive/5 p-6">
+            <Card
+              id="danger"
+              className="scroll-mt-24 rounded-[24px] border-destructive/20 bg-destructive/5 p-6"
+            >
               <div className="flex items-start gap-3">
                 <span className="flex size-10 items-center justify-center rounded-full bg-destructive/10 text-destructive">
                   <AlertTriangle className="size-4" />
@@ -668,6 +702,7 @@ export function AccountSettings() {
                 </StatusMessage>
               ) : null}
             </Card>
+            </div>
           </div>
         ) : (
           <Card className="mt-8 flex flex-col items-center rounded-[24px] border-border/80 bg-card p-10 text-center">

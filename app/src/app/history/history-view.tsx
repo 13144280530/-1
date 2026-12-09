@@ -76,7 +76,7 @@ function HistoryRecordCard({
             aria-hidden
             className="absolute -bottom-10 -left-6 size-24 rounded-full bg-accent/20 blur-2xl"
           />
-          <div className="relative flex items-center justify-between text-[10px] uppercase tracking-[0.12em] text-primary-foreground/60">
+          <div className="relative flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-primary-foreground/60">
             <span>{record.platform}</span>
             <span>{record.format}</span>
           </div>
@@ -84,7 +84,7 @@ function HistoryRecordCard({
             <span className="font-['Noto_Serif_SC',serif] text-3xl">
               {String(record.angles.length).padStart(2, "0")}
             </span>
-            <p className="mt-0.5 text-[10px] text-primary-foreground/60">
+            <p className="mt-0.5 text-[11px] text-primary-foreground/60">
               个创作角度
             </p>
           </div>
@@ -95,7 +95,7 @@ function HistoryRecordCard({
             <span>{dateLabel(record.createdAt)}</span>
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 text-[10px]",
+                "rounded-full px-2 py-0.5 text-[11px]",
                 record.isPublished
                   ? "bg-primary/10 text-primary"
                   : "bg-secondary text-muted-foreground",
@@ -122,7 +122,7 @@ function HistoryRecordCard({
             {angleTitles.map((title, index) => (
               <span
                 key={`${record.id}-${index}`}
-                className="rounded-full bg-secondary px-2.5 py-1 text-[10px] text-muted-foreground"
+                className="rounded-full bg-secondary px-2.5 py-1 text-[11px] text-muted-foreground"
               >
                 {title}
               </span>
@@ -130,21 +130,21 @@ function HistoryRecordCard({
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
-            <span className="text-[10px] text-muted-foreground">
+            <span className="text-[11px] text-muted-foreground">
               已自动保存完整过程
             </span>
             <div className="flex items-center gap-3 text-[11px]">
               <button
                 type="button"
                 onClick={() => onTogglePublished(record)}
-                className="border-0 bg-transparent p-0 text-muted-foreground hover:text-primary"
+                className="inline-flex min-h-8 items-center border-0 bg-transparent px-1.5 text-muted-foreground hover:text-primary"
               >
                 {record.isPublished ? "取消发布" : "标记已发布"}
               </button>
               <button
                 type="button"
                 onClick={() => onDelete(record)}
-                className="border-0 bg-transparent p-0 text-muted-foreground hover:text-destructive"
+                className="inline-flex min-h-8 items-center border-0 bg-transparent px-1.5 text-muted-foreground hover:text-destructive"
               >
                 删除
               </button>
@@ -343,7 +343,7 @@ export function HistoryView() {
                   <strong className="font-['Noto_Serif_SC',serif] text-2xl font-medium">
                     {stat.value}
                   </strong>
-                  <p className="mt-1 text-[10px] text-muted-foreground">
+                  <p className="mt-1 text-[11px] text-muted-foreground">
                     {stat.label}
                   </p>
                 </div>
@@ -411,7 +411,7 @@ export function HistoryView() {
             <button
               type="button"
               onClick={clearSearch}
-              className="border-0 bg-transparent p-0 text-primary hover:underline"
+              className="inline-flex min-h-6 items-center border-0 bg-transparent px-1 text-primary hover:underline"
             >
               清空搜索
             </button>
