@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+/* 只引入 Tailwind 的 theme + utilities，不引入 preflight，避免重置已有页面样式 */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+  --ink: #242a24;
+  --muted: #73796f;
+  --paper: #faf9f5;
+  --line: #e4e4dc;
+  --green: #344b3b;
+  --lime: #d7ec91;
+  --cream: #f0efe8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", "Noto Serif SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--lime); color: var(--ink); }
+
+/* 认证页、购买页、应用主页面共用的主题变量；仅在 .app-v2 内生效 */
+.app-v2 {
+  --background: #faf9f5;
+  --foreground: #242a24;
+  --card: #ffffff;
+  --card-foreground: #242a24;
+  --popover: #ffffff;
+  --popover-foreground: #242a24;
+  --primary: #344b3b;
+  --primary-foreground: #ffffff;
+  --secondary: #f0efe8;
+  --secondary-foreground: #242a24;
+  --muted: #f0efe8;
+  --muted-foreground: #73796f;
+  --accent: #d7ec91;
+  --accent-foreground: #242a24;
+  --destructive: #8a3e32;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4dc;
+  --input: #d5d8d0;
+  --ring: #344b3b;
+  --radius: 1rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.app-v2 input,
+.app-v2 textarea,
+.app-v2 button,
+.app-v2 select {
+  font-family: inherit;
+}
+.app-v2 a { text-decoration: none; }
+.app-v2 .auth-link-muted { color: var(--muted-foreground); }
+.app-v2 .auth-link-muted:hover { color: var(--foreground); }
+.app-v2 .auth-link-strong { color: var(--foreground); font-weight: 500; }
+.app-v2 .auth-link-strong:hover { text-decoration: underline; }
+/* 旧全局 a{color:inherit} 会覆盖 Tailwind 的颜色工具类，这里让链接上的颜色类生效 */
+.app-v2 a.text-primary { color: var(--primary); }
+.app-v2 a.text-primary-foreground { color: var(--primary-foreground); }
+.app-v2 a.text-foreground { color: var(--foreground); }
+.app-v2 a.text-muted-foreground { color: var(--muted-foreground); }
+.app-v2 a.text-muted-foreground:hover { color: var(--foreground); }
+.app-v2 a.text-destructive { color: var(--destructive); }
+.app-v2 a.text-accent-foreground { color: var(--accent-foreground); }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

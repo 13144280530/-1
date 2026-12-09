@@ -1,0 +1,49 @@
+{
+  "name": "app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run db:migrate && next dev",
+    "build": "next build",
+    "start": "npm run db:migrate && next start",
+    "lint": "eslint",
+    "db:migrate": "node scripts/migrate-auth.mjs",
+    "check:ai": "node --env-file=.env.local scripts/check-ai.mjs",
+    "check:clarify": "node --env-file=.env.local scripts/check-clarify.mjs",
+    "check:tikhub": "node --env-file=.env.local scripts/check-tikhub.mjs",
+    "check:xtikapi": "node --env-file=.env.local scripts/check-xtikapi.mjs",
+    "media:cleanup": "node scripts/cleanup-reference-media.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/deepseek": "^3.0.94",
+    "@radix-ui/react-avatar": "^1.3.4",
+    "@radix-ui/react-label": "^2.1.20",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "ai": "^7.1.1",
+    "better-auth": "^1.7.29",
+    "better-sqlite3": "^13.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.89.0",
+    "next": "16.5.0",
+    "nodemailer": "^10.6.3",
+    "postcss": "^8.5.34",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "xtikapi": "^0.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "typescript": "^5"
+  }
+}
