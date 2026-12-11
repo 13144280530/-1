@@ -2,20 +2,24 @@
 
 这是「灵感工坊」从创作想法到图文/视频方案的 OpenSpec 变更规格。
 
-- 规格版本：2026-12-06 评审修正版
+- 规格版本：2026-12-12 UI 规格补充版
 - 评审视角：CEO / 产品、工程、设计
 - OpenSpec 校验：`openspec validate creator-idea-to-content-plan` 通过
 - 实现状态：除真实在线支付外，MVP 已实现；评审发现的 P0/P1 修正项见 `tasks.md` 和 `REVIEW.md`
+- UI 参数：颜色、字体、间距、圆角、阴影、组件、响应式和无障碍以 `UI-spec.md` 为准
 
 ## 文件
 
 - `proposal.md`：为什么做、改什么、影响范围
 - `design.md`：关键决策、交互状态、响应式与无障碍、风险
+- `UI-spec.md`：当前已确认的 UI 参考源（颜色、字体、间距、圆角、组件、状态、可访问性）
 - `tasks.md`：已实现任务与评审后的待办
 - `specs/creator-ideation/spec.md`：澄清、三角度生成、参考作品
 - `specs/account-history/spec.md`：账号、邮箱激活、历史、导出、注销
 - `specs/usage-billing/spec.md`：免费体验、按次次数、兑换码、管理员
 - `REVIEW.md`：本轮评审发现、证据、修正记录和未决事项
+
+> 行为以 `specs/*/spec.md` 为准；视觉与交互参数以 `UI-spec.md` 为准；两者冲突时先停下来对齐，不要默默选一边。
 
 ## 当前结论
 
